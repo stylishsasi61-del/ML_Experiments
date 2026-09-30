@@ -1,1 +1,163 @@
 
+Open In Colab
+
+# File name
+import pandas as pd
+CSV_PATH = "student_performance_dataset.csv"
+# Read CSV file
+df = pd.read_csv(CSV_PATH)
+# 1. Display first 5 rows
+print("FIRST 5 ROWS")
+print(df.head())
+# 2. Display dataset shape
+print("\nDATASET SHAPE")
+print(df.shape)
+# 3. Display column names
+print("\nCOLUMN NAMES")
+print(df.columns)
+# 4. Display data types
+print("\nDATA TYPES")
+print(df.dtypes)
+# 5. Display basic information
+print("\nDATASET INFORMATION")
+df.info()
+# 6. Display statistical summary
+print("\nSTATISTICAL SUMMARY")
+print(df.describe())
+# 7. Check missing values
+print("\nMISSING VALUES")
+print(df.isnull().sum())
+# 8. Check duplicate rows
+print("\nDUPLICATE ROWS")
+print(df.duplicated().sum())
+# 9. Placement status distribution
+print("\nPLACEMENT STATUS DISTRIBUTION")
+print(df["final_grade"].value_counts())
+# 10. Placement status percentage
+print("\nPLACEMENT STATUS PERCENTAGE")
+print(df["final_grade"].value_counts(normalize=True) * 100)
+     
+FIRST 5 ROWS
+   student_id  gender  study_time_hours  attendance_percent  sleep_hours  \
+0           1    Male               4.0                98.0          6.5   
+1           2  Female               6.3               100.0          5.7   
+2           3    Male               4.9                85.3          7.9   
+3           4    Male               2.6                77.5          8.0   
+4           5    Male               2.2                89.6          4.6   
+
+  parental_education internet_access extracurricular_activities part_time_job  \
+0          Bachelors             Yes                        Yes            No   
+1        High School             Yes                        Yes           Yes   
+2          Bachelors             Yes                         No           Yes   
+3                NaN             Yes                        Yes            No   
+4          Bachelors             Yes                         No           Yes   
+
+   previous_grade  final_exam_score final_grade  
+0            76.9             100.0           A  
+1            75.5             100.0           A  
+2            88.5              97.3           A  
+3            85.1              83.8           B  
+4            61.8              68.3           D  
+
+DATASET SHAPE
+(1000, 12)
+
+COLUMN NAMES
+Index(['student_id', 'gender', 'study_time_hours', 'attendance_percent',
+       'sleep_hours', 'parental_education', 'internet_access',
+       'extracurricular_activities', 'part_time_job', 'previous_grade',
+       'final_exam_score', 'final_grade'],
+      dtype='object')
+
+DATA TYPES
+student_id                      int64
+gender                         object
+study_time_hours              float64
+attendance_percent            float64
+sleep_hours                   float64
+parental_education             object
+internet_access                object
+extracurricular_activities     object
+part_time_job                  object
+previous_grade                float64
+final_exam_score              float64
+final_grade                    object
+dtype: object
+
+DATASET INFORMATION
+<class 'pandas.core.frame.DataFrame'>
+RangeIndex: 1000 entries, 0 to 999
+Data columns (total 12 columns):
+ #   Column                      Non-Null Count  Dtype  
+---  ------                      --------------  -----  
+ 0   student_id                  1000 non-null   int64  
+ 1   gender                      1000 non-null   object 
+ 2   study_time_hours            1000 non-null   float64
+ 3   attendance_percent          1000 non-null   float64
+ 4   sleep_hours                 1000 non-null   float64
+ 5   parental_education          898 non-null    object 
+ 6   internet_access             1000 non-null   object 
+ 7   extracurricular_activities  1000 non-null   object 
+ 8   part_time_job               1000 non-null   object 
+ 9   previous_grade              1000 non-null   float64
+ 10  final_exam_score            1000 non-null   float64
+ 11  final_grade                 1000 non-null   object 
+dtypes: float64(5), int64(1), object(6)
+memory usage: 93.9+ KB
+
+STATISTICAL SUMMARY
+        student_id  study_time_hours  attendance_percent  sleep_hours  \
+count  1000.000000       1000.000000         1000.000000  1000.000000   
+mean    500.500000          3.570700           85.092300     6.799500   
+std     288.819436          1.478559            9.270685     1.203527   
+min       1.000000          0.500000           54.800000     3.200000   
+25%     250.750000          2.600000           78.800000     5.900000   
+50%     500.500000          3.600000           85.200000     6.800000   
+75%     750.250000          4.500000           91.900000     7.600000   
+max    1000.000000          8.100000          100.000000    10.000000   
+
+       previous_grade  final_exam_score  
+count     1000.000000       1000.000000  
+mean        69.740900         83.543500  
+std         12.613425         10.341333  
+min         31.300000         46.800000  
+25%         61.000000         76.075000  
+50%         69.600000         83.800000  
+75%         78.400000         91.525000  
+max        100.000000        100.000000  
+
+MISSING VALUES
+student_id                      0
+gender                          0
+study_time_hours                0
+attendance_percent              0
+sleep_hours                     0
+parental_education            102
+internet_access                 0
+extracurricular_activities      0
+part_time_job                   0
+previous_grade                  0
+final_exam_score                0
+final_grade                     0
+dtype: int64
+
+DUPLICATE ROWS
+0
+
+PLACEMENT STATUS DISTRIBUTION
+final_grade
+B    354
+A    284
+C    261
+D     89
+F     12
+Name: count, dtype: int64
+
+PLACEMENT STATUS PERCENTAGE
+final_grade
+B    35.4
+A    28.4
+C    26.1
+D     8.9
+F     1.2
+Name: proportion, dtype: float64
